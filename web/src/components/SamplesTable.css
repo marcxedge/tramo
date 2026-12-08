@@ -1,0 +1,14 @@
+.table-scroll { overflow: auto; max-height: 540px; background: var(--sheet); border-radius: 16px; }
+.samples { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+.samples th {
+  position: sticky; top: 0; background: var(--sheet); text-align: left;
+  font-family: var(--display); border-bottom: 2px solid var(--ink); padding: 7px 12px;
+}
+.samples td { padding: 6px 12px; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+.samples .num { text-align: right; }
+.samples .warning { color: var(--alert); }
+.samples tbody tr { cursor: pointer; }
+.samples tbody tr:hover td { background: var(--bg); }
+.samples tr.selected td { background: var(--band); }
+
+@media (max-width: 600px) { .samples { font-size: 13px; } .samples td, .samples th { padding: 6px 8px; } }

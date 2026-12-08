@@ -1,0 +1,15 @@
+/* The three inputs really are a sequence, so they carry numbers. */
+.rail { position: sticky; top: 20px; }
+.step { display: grid; grid-template-columns: 34px 1fr; gap: 12px; padding: 16px 0; border-top: 1px solid var(--rule); }
+.step:first-child { border-top: 0; padding-top: 0; }
+.step-number { font: 700 30px/1 var(--display); color: var(--brand); }
+.step h3 { font-size: 16px; margin: 2px 0 4px; }
+
+.duration { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--soft); }
+.duration input { width: 96px; min-height: 44px; }
+
+.facts { margin-top: 8px; padding: 14px 16px; background: var(--sheet); border-left: 4px solid var(--n2o); border-radius: 0 10px 10px 0; font-size: 14px; }
+.facts p { margin: 0 0 4px; }
+.facts p:last-child { margin: 0; }
+
+@media (max-width: 900px) { .rail { position: static; } }

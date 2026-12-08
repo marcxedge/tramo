@@ -17,3 +17,7 @@ output/
 
 # Entorno
 .env
+
+# Web preview
+web/node_modules/
+web/dist/
