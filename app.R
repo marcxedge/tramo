@@ -82,6 +82,7 @@ ui <- page(
     heading_font = font_google("Comfortaa", wght = c(500, 700), local = FALSE)
   ),
   tags$head(tags$link(rel = "stylesheet", href = "styles.css"),
+            tags$link(rel = "icon", type = "image/svg+xml", href = "favicon.svg"),
             tags$script(src = "app.js")),
   app_bar(),
   div(class = "shell",
