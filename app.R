@@ -49,6 +49,25 @@ theme_tramo <- function(pal) {
     )
 }
 
+DEFAULT_WINDOW_S <- 120
+
+# Always-visible bar: start a new processing run and pick the colour mode.
+app_bar <- function() {
+  tags$nav(class = "app-bar", `aria-label` = "Opciones",
+    div(class = "app-bar-inner",
+      span(class = "app-bar-name", "Tramo"),
+      div(class = "app-bar-actions",
+        actionButton("reset", "Nuevo procesamiento", class = "btn-reset", disabled = NA),
+        div(class = "mode-switch", role = "radiogroup", `aria-label` = "Modo de color",
+            actionButton("mode_dark", "Oscuro", class = "mode-option", role = "radio"),
+            actionButton("mode_light", "Claro", class = "mode-option", role = "radio")),
+        # Holds input$dark_mode for the plots; the visible control is the switch above.
+        div(class = "dark-mode-state", input_dark_mode(id = "dark_mode", mode = "dark"))
+      )
+    )
+  )
+}
+
 step <- function(number, title, ...) {
   div(class = "step",
       div(class = "step-number", number),
@@ -62,16 +81,16 @@ ui <- page(
     base_font = font_google("IBM Plex Sans", local = FALSE),
     heading_font = font_google("Comfortaa", wght = c(500, 700), local = FALSE)
   ),
-  tags$head(tags$link(rel = "stylesheet", href = "styles.css")),
+  tags$head(tags$link(rel = "stylesheet", href = "styles.css"),
+            tags$script(src = "app.js")),
+  app_bar(),
   div(class = "shell",
     tags$header(class = "masthead",
       div(class = "brand",
         h1("Tramo"),
         p("Recorta las mediciones de CO₂ y N₂O del analizador a partir de tus horas de inicio.")
       ),
-      div(class = "actions",
-          input_dark_mode(id = "dark_mode", mode = "dark"),
-          uiOutput("download_ui"))
+      div(class = "actions", uiOutput("download_ui"))
     ),
     div(class = "layout",
       tags$aside(class = "rail",
@@ -85,7 +104,7 @@ ui <- page(
                        buttonLabel = "Elegir", placeholder = "Sin archivo")),
         step("3", "Duración de cada medición",
              div(class = "duration",
-                 numericInput("window_s", NULL, value = 120, min = 10, max = 3600, step = 10),
+                 numericInput("window_s", NULL, value = DEFAULT_WINDOW_S, min = 10, max = 3600, step = 10),
                  span("segundos")),
              p(class = "hint", "Se toma desde la hora de inicio hasta justo antes de este segundo.")),
         uiOutput("file_facts")
@@ -101,19 +120,41 @@ ui <- page(
 )
 
 server <- function(input, output, session) {
+  # Uploads live here (not read from the file inputs directly) so that
+  # "Nuevo procesamiento" can discard them.
+  uploads <- reactiveValues(analyzer = NULL, times = NULL)
+  observeEvent(input$analyzer, uploads$analyzer <- input$analyzer)
+  observeEvent(input$times, uploads$times <- input$times)
+
+  has_input <- reactive({
+    !is.null(uploads$analyzer) || !is.null(uploads$times) ||
+      !identical(as.numeric(input$window_s), DEFAULT_WINDOW_S)
+  })
+  observe(session$sendCustomMessage("tramo-reset-enabled", has_input()))
+
+  observeEvent(input$reset, {
+    uploads$analyzer <- NULL
+    uploads$times <- NULL
+    updateNumericInput(session, "window_s", value = DEFAULT_WINDOW_S)
+    session$sendCustomMessage("tramo-clear-files", list("analyzer", "times"))
+  })
+
+  observeEvent(input$mode_dark, toggle_dark_mode("dark"))
+  observeEvent(input$mode_light, toggle_dark_mode("light"))
+
   processed <- reactive({
-    req(input$analyzer, input$times, input$window_s)
+    req(uploads$analyzer, uploads$times, input$window_s)
     validate(need(input$window_s >= 1, "La duración debe ser al menos 1 segundo."))
     tryCatch(
-      process_measurements(input$analyzer$datapath, input$times$datapath,
+      process_measurements(uploads$analyzer$datapath, uploads$times$datapath,
                            window_s = input$window_s,
-                           times_ext = tools::file_ext(input$times$name)),
+                           times_ext = tools::file_ext(uploads$times$name)),
       error = function(e) validate(conditionMessage(e))
     )
   })
 
   output$empty_state <- renderUI({
-    if (!is.null(input$analyzer) && !is.null(input$times)) return(NULL)
+    if (!is.null(uploads$analyzer) && !is.null(uploads$times)) return(NULL)
     div(class = "empty",
         h2("Carga los dos archivos para ver la sesión completa"),
         p("Verás el registro del analizador con cada ventana de medición marcada sobre él,",
@@ -137,7 +178,7 @@ server <- function(input, output, session) {
 
   output$download <- downloadHandler(
     filename = function() {
-      base <- tools::file_path_sans_ext(input$analyzer$name)
+      base <- tools::file_path_sans_ext(uploads$analyzer$name)
       paste0(base, "_ventanas.xlsx")
     },
     content = function(file) write_result_xlsx(processed()$result, file)

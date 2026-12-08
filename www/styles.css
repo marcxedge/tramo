@@ -17,6 +17,24 @@
 body { background: var(--bg); color: var(--ink); font-family: var(--text); font-size: 15px; line-height: 1.5; }
 h1, h2, h3, h4 { font-family: var(--display); color: var(--ink); }
 
+/* App bar: same look as web/src/components/AppBar.css. */
+.app-bar { position: sticky; top: 0; z-index: 10; background: var(--sheet); border-bottom: 1px solid var(--rule); }
+.app-bar-inner { max-width: 1320px; margin: 0 auto; padding: 8px 32px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.app-bar-name { font: 700 18px var(--display); color: var(--brand); letter-spacing: -0.03em; }
+.app-bar-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.dark-mode-state { display: none; }
+
+.btn.btn-reset { min-height: 40px; padding: 8px 16px; border-radius: 20px; background: transparent;
+  color: var(--ink); border: 1px solid var(--rule); font: 700 14px var(--display); }
+.btn.btn-reset:hover:not(:disabled) { border-color: var(--brand); color: var(--brand); }
+.btn.btn-reset:disabled { color: var(--soft); opacity: 0.6; }
+
+.mode-switch { display: inline-flex; padding: 3px; border-radius: 22px; background: var(--bg); border: 1px solid var(--rule); }
+.btn.mode-option { min-height: 34px; padding: 6px 14px; border: 0; border-radius: 18px;
+  background: transparent; color: var(--soft); font: 700 14px var(--display); }
+.btn.mode-option.active { background: var(--brand); color: var(--brand-ink); }
+
 .shell { max-width: 1320px; margin: 0 auto; padding: 28px 32px 40px; }
 
 .masthead { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap;
@@ -89,6 +107,7 @@ h1, h2, h3, h4 { font-family: var(--display); color: var(--ink); }
 
 @media (max-width: 900px) {
   .shell { padding: 18px; }
+  .app-bar-inner { padding: 8px 18px; }
   .layout, .split { grid-template-columns: 1fr; }
   .rail { position: static; }
   .brand h1 { font-size: 48px; }
