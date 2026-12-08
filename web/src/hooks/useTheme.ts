@@ -1,27 +1,17 @@
 import { useEffect, useState } from "react";
 
 export type Theme = "dark" | "light";
-const KEY = "tramo-theme";
 
-function storedTheme(): Theme {
-  try {
-    return localStorage.getItem(KEY) === "light" ? "light" : "dark";
-  } catch {
-    return "dark";
-  }
-}
-
-/** Dark by default; the viewer's choice is remembered in this browser. */
+/**
+ * Colour mode. Every visit starts dark; the switch in the app bar changes it
+ * for the current visit. It uses its own attribute (data-tramo-theme) because
+ * a host page may set data-theme on the root element by itself.
+ */
 export function useTheme() {
-  const [theme, setTheme] = useState<Theme>(storedTheme);
+  const [theme, setTheme] = useState<Theme>("dark");
 
   useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-    try {
-      localStorage.setItem(KEY, theme);
-    } catch {
-      /* storage unavailable: the choice lasts for this visit only */
-    }
+    document.documentElement.dataset.tramoTheme = theme;
   }, [theme]);
 
   return { theme, setTheme };
