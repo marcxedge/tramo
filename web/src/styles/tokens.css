@@ -1,0 +1,41 @@
+/* VOICE: clinical and precise, a lab instrument log for one researcher.
+   IDEA: the analyzer's strip-chart printout, each measurement window marked on it.
+   PICTURE: the whole session trace (CO2 above, N2O below) with numbered bands; flagged ones in red.
+   COLOUR and TYPE: the institute palette (orange, leaf green, stone grey); always starts dark; light on demand (data-tramo-theme).
+   LAYOUT: masthead, numbered input rail, the trace as the loud element, then review and table. */
+:root,
+:root[data-tramo-theme="dark"] {
+  color-scheme: dark;
+  --bg: #161816;
+  --sheet: #202320;
+  --ink: #EEEFEC;
+  --soft: #A9ACA6;
+  --rule: #363A35;
+  --brand: #FF8200;
+  --brand-ink: #161816;
+  --co2: #FF8A1A;
+  --n2o: #74D414;
+  --alert: #FF6B5E;
+  --alert-wash: #3A211F;
+  --band: #343A32;
+  --band-alert: #52271F;
+  --display: "Comfortaa", "Segoe UI", system-ui, sans-serif;
+  --text: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+}
+
+:root[data-tramo-theme="light"] {
+  color-scheme: light;
+  --bg: #F4F4F2;
+  --sheet: #FFFFFF;
+  --ink: #1F211F;
+  --soft: #5E615C;
+  --rule: #D6D8D3;
+  --brand: #FF8200;
+  --brand-ink: #1F211F;
+  --co2: #D46800;
+  --n2o: #4A9400;
+  --alert: #C62F22;
+  --alert-wash: #FBE6E3;
+  --band: #E9EBE7;
+  --band-alert: #F7D2CC;
+}

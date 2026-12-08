@@ -1,0 +1,5 @@
+.how { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; }
+.how ol { margin: 0 0 12px; padding-left: 20px; }
+.how li { margin-bottom: 6px; }
+
+@media (max-width: 900px) { .how { grid-template-columns: 1fr; } }

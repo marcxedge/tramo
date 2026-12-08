@@ -1,0 +1,13 @@
+.fig { position: relative; min-height: 420px; }
+.fig > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.fig-sm { min-height: 260px; }
+
+.grid { stroke: var(--rule); stroke-width: 0.5; }
+.axis { font-size: 11px; fill: var(--soft); }
+.line { fill: none; stroke-width: 1.1; }
+.panel-co2 .line { stroke: var(--co2); }
+.panel-n2o .line { stroke: var(--n2o); }
+.panel-label { font: 700 12px var(--display); paint-order: stroke; stroke: var(--sheet); stroke-width: 4px; stroke-linejoin: round; }
+.panel-co2 .panel-label { fill: var(--co2); }
+.panel-n2o .panel-label { fill: var(--n2o); }
+.empty-chart { fill: var(--alert); font-size: 14px; }

@@ -1,0 +1,10 @@
+.empty { border: 2px dashed var(--rule); border-radius: 16px; padding: clamp(24px, 4vw, 48px); }
+.empty h2 { font-size: clamp(24px, 3vw, 32px); max-width: 24ch; margin-bottom: 10px; }
+.empty > p { max-width: 62ch; color: var(--soft); margin: 0 0 24px; }
+.formats { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 16px; }
+.formats figure { margin: 0; }
+.formats figcaption { font-size: 13px; color: var(--soft); margin-bottom: 6px; }
+.formats pre { margin: 0; padding: 12px 14px; overflow-x: auto; font-size: 13px; background: var(--sheet); border-radius: 10px; }
+.formats figure:first-child pre { border-left: 4px solid var(--co2); }
+.formats figure:last-child pre { border-left: 4px solid var(--n2o); }
+@media (max-width: 700px) { .formats { grid-template-columns: 1fr; } }

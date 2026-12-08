@@ -1,0 +1,16 @@
+.window { fill: var(--band); cursor: pointer; }
+.window.flagged { fill: var(--band-alert); }
+.window.selected { stroke: var(--ink); stroke-width: 1.5; }
+.window-label { font-size: 10px; fill: var(--soft); }
+.window-label.flagged { fill: var(--alert); font-weight: 700; }
+
+.tip {
+  position: absolute; z-index: 2; pointer-events: none;
+  background: var(--ink); color: var(--bg);
+  font-size: 13px; padding: 6px 9px; border-radius: 2px; white-space: nowrap;
+}
+
+.legend { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 6px; font-size: 13px; color: var(--soft); }
+.legend i { display: inline-block; width: 14px; height: 10px; margin-right: 6px; vertical-align: middle; }
+.legend .swatch-window { background: var(--band); }
+.legend .swatch-flagged { background: var(--band-alert); }
