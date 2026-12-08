@@ -49,6 +49,8 @@ testthat::test_dir("tests/testthat")
 
 Versión en React + TypeScript que procesa los archivos en el navegador (no se envían a ningún servidor) con las mismas reglas que `R/gas_windows.R`. Modo oscuro por defecto, con opción de modo claro.
 
+Publicada en <https://marcxedge.github.io/tramo/>. Cada push a `master` que cambie `web/` la vuelve a publicar con `.github/workflows/pages.yml`, después de pasar los tests.
+
 ```sh
 cd web
 npm install
