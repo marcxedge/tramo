@@ -26,8 +26,8 @@
 
     // Empty the file inputs so their name, progress bar and value are cleared
     // and choosing the same file again triggers a new upload.
-    Shiny.addCustomMessageHandler("tramo-clear-files", function (ids) {
-      ids.forEach(function (id) {
+    Shiny.addCustomMessageHandler("tramo-clear-files", function (msg) {
+      msg.ids.forEach(function (id) {
         var input = document.getElementById(id);
         if (!input) return;
         input.value = "";
@@ -38,7 +38,15 @@
         var progress = group.querySelector(".progress");
         if (progress) progress.style.visibility = "hidden";
       });
-      window.scrollTo(0, 0);
+      if (msg.scroll) window.scrollTo(0, 0);
+    });
+
+    // Show each file's remove button only while that file is loaded.
+    Shiny.addCustomMessageHandler("tramo-clear-visible", function (visible) {
+      Object.keys(visible).forEach(function (id) {
+        var btn = document.getElementById(id);
+        if (btn) btn.hidden = !visible[id];
+      });
     });
   });
 })();

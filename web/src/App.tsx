@@ -12,6 +12,7 @@ import { workbookBytes } from "./domain/workbook";
 import { useMeasurementSession } from "./hooks/useMeasurementSession";
 import { useTheme } from "./hooks/useTheme";
 import { saveFile, type SaveOutcome } from "./lib/download";
+import "./App.css";
 
 const XLSX_TYPE = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
 const SAVE_NOTES: Record<SaveOutcome, string> = {
@@ -65,6 +66,8 @@ export function App() {
           result={result}
           onAnalyzer={session.loadAnalyzer}
           onTimes={session.loadTimes}
+          onClearAnalyzer={session.clearAnalyzer}
+          onClearTimes={session.clearTimes}
           onWindowSeconds={session.setWindowSeconds}
         />
         <main className="stage">

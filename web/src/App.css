@@ -1,0 +1,6 @@
+/* Page frame: input rail beside the results stage. */
+.shell { max-width: 1280px; margin: 0 auto; padding: clamp(18px, 3vw, 32px); }
+.layout { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 36px; align-items: start; }
+.stage > * + * { margin-top: 28px; }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; }
+@media (max-width: 900px) { .layout, .split { grid-template-columns: 1fr; } }

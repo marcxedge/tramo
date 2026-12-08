@@ -1,9 +1,5 @@
 /* The three inputs really are a sequence, so they carry numbers. */
 .rail { position: sticky; top: 20px; }
-.step { display: grid; grid-template-columns: 34px 1fr; gap: 12px; padding: 16px 0; border-top: 1px solid var(--rule); }
-.step:first-child { border-top: 0; padding-top: 0; }
-.step-number { font: 700 30px/1 var(--display); color: var(--brand); }
-.step h3 { font-size: 16px; margin: 2px 0 4px; }
 
 .duration { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--soft); }
 .duration input { width: 96px; min-height: 44px; }
