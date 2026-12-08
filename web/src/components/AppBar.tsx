@@ -35,7 +35,7 @@ export function AppBar({ theme, onTheme, canReset, onReset }: Props) {
   return (
     <nav className="app-bar" aria-label="Opciones">
       <div className="app-bar-inner">
-        <span className="app-bar-name">Tramo</span>
+        <img className="app-bar-mark" src="./favicon.svg" alt="Tramo" width={28} height={28} />
         <div className="app-bar-actions">
           <button className="btn-reset" type="button" onClick={onReset} disabled={!canReset}>
             Nuevo procesamiento

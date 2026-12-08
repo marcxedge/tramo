@@ -6,7 +6,7 @@
   max-width: 1280px; margin: 0 auto; padding: 8px clamp(18px, 3vw, 32px);
   display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
 }
-.app-bar-name { font: 700 18px var(--display); color: var(--brand); letter-spacing: -0.03em; }
+.app-bar-mark { display: block; width: 28px; height: 28px; }
 .app-bar-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
 .btn-reset {
