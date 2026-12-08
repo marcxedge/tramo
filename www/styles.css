@@ -61,6 +61,12 @@ h1, h2, h3, h4 { font-family: var(--display); color: var(--ink); }
 .step h3 { font-size: 16px; font-weight: 700; margin: 2px 0 4px; }
 .hint { font-size: 13px; color: var(--soft); margin: 0 0 8px; }
 .step .form-group, .step .shiny-input-container { margin-bottom: 0; width: 100%; }
+.file-row { display: flex; align-items: flex-start; gap: 6px; }
+.btn.btn-clear-file { display: inline-grid; place-items: center; flex: none; width: 44px; height: 44px; padding: 0;
+  border: 1px solid var(--rule); border-radius: 8px; background: var(--sheet); color: var(--soft); }
+.btn.btn-clear-file[hidden] { display: none; }
+.btn.btn-clear-file:hover { color: var(--alert); border-color: var(--alert); }
+.btn.btn-clear-file .action-label { display: flex; }
 .step .progress { height: 4px; margin-top: 6px; border-radius: 0; }
 .step .progress-bar { background: var(--n2o); }
 .duration { display: flex; align-items: center; gap: 10px; }

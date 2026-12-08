@@ -84,6 +84,17 @@ app_bar <- function() {
   )
 }
 
+# A file input with a button that removes only that file; the button is hidden
+# until a file is loaded (see the "tramo-clear-visible" message).
+file_row <- function(input, clear_id, what) {
+  div(class = "file-row", input,
+      actionButton(clear_id, htmltools::HTML(paste0(
+        '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" ',
+        'stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>')),
+        class = "btn-clear-file", hidden = NA,
+        `aria-label` = paste("Quitar", what), title = paste("Quitar", what)))
+}
+
 step <- function(number, title, ...) {
   div(class = "step",
       div(class = "step-number", number),
@@ -113,12 +124,14 @@ ui <- page(
       tags$aside(class = "rail",
         step("1", "Registro del analizador",
              p(class = "hint", "El .txt que exporta el equipo, con Time Stamp, CO2 (ppm) y N2O (ppm)."),
-             fileInput("analyzer", NULL, accept = c(".txt", ".csv"),
-                       buttonLabel = "Elegir", placeholder = "Sin archivo")),
+             file_row(fileInput("analyzer", NULL, accept = c(".txt", ".csv"),
+                                buttonLabel = "Elegir", placeholder = "Sin archivo"),
+                      "clear_analyzer", "registro del analizador")),
         step("2", "Horas de inicio",
              p(class = "hint", "Un Excel con una hora por fila en la primera columna (hh:mm:ss)."),
-             fileInput("times", NULL, accept = c(".xlsx", ".xls", ".csv", ".txt"),
-                       buttonLabel = "Elegir", placeholder = "Sin archivo")),
+             file_row(fileInput("times", NULL, accept = c(".xlsx", ".xls", ".csv", ".txt"),
+                                buttonLabel = "Elegir", placeholder = "Sin archivo"),
+                      "clear_times", "horas de inicio")),
         step("3", "Duración de cada medición",
              div(class = "duration",
                  numericInput("window_s", NULL, value = DEFAULT_WINDOW_S, min = 10, max = 3600, step = 10),
@@ -143,6 +156,16 @@ server <- function(input, output, session) {
   observeEvent(input$analyzer, uploads$analyzer <- input$analyzer)
   observeEvent(input$times, uploads$times <- input$times)
 
+  # Remove one file and keep the other one and the duration.
+  clear_upload <- function(id) {
+    uploads[[id]] <- NULL
+    session$sendCustomMessage("tramo-clear-files", list(ids = list(id), scroll = FALSE))
+  }
+  observeEvent(input$clear_analyzer, clear_upload("analyzer"))
+  observeEvent(input$clear_times, clear_upload("times"))
+  observe(session$sendCustomMessage("tramo-clear-visible", list(
+    clear_analyzer = !is.null(uploads$analyzer), clear_times = !is.null(uploads$times))))
+
   has_input <- reactive({
     !is.null(uploads$analyzer) || !is.null(uploads$times) ||
       !identical(as.numeric(input$window_s), DEFAULT_WINDOW_S)
@@ -153,7 +176,7 @@ server <- function(input, output, session) {
     uploads$analyzer <- NULL
     uploads$times <- NULL
     updateNumericInput(session, "window_s", value = DEFAULT_WINDOW_S)
-    session$sendCustomMessage("tramo-clear-files", list("analyzer", "times"))
+    session$sendCustomMessage("tramo-clear-files", list(ids = list("analyzer", "times"), scroll = TRUE))
   })
 
   observeEvent(input$mode_dark, toggle_dark_mode("dark"))
