@@ -69,7 +69,7 @@ MODE_ICONS <- list(
 app_bar <- function() {
   tags$nav(class = "app-bar", `aria-label` = "Opciones",
     div(class = "app-bar-inner",
-      span(class = "app-bar-name", "Tramo"),
+      tags$img(class = "app-bar-mark", src = "favicon.svg", alt = "Tramo", width = 28, height = 28),
       div(class = "app-bar-actions",
         actionButton("reset", "Nuevo procesamiento", class = "btn-reset", disabled = NA),
         div(class = "mode-switch", role = "radiogroup", `aria-label` = "Modo de color",
