@@ -30,9 +30,11 @@ h1, h2, h3, h4 { font-family: var(--display); color: var(--ink); }
 .btn.btn-reset:hover:not(:disabled) { border-color: var(--brand); color: var(--brand); }
 .btn.btn-reset:disabled { color: var(--soft); opacity: 0.6; }
 
-.mode-switch { display: inline-flex; padding: 3px; border-radius: 22px; background: var(--bg); border: 1px solid var(--rule); }
-.btn.mode-option { min-height: 34px; padding: 6px 14px; border: 0; border-radius: 18px;
-  background: transparent; color: var(--soft); font: 700 14px var(--display); }
+.mode-switch { display: inline-flex; gap: 2px; padding: 2px; border-radius: 24px; background: var(--bg); border: 1px solid var(--rule); }
+.btn.mode-option { display: inline-grid; place-items: center; width: 44px; height: 40px; padding: 0;
+  border: 0; border-radius: 20px; background: transparent; color: var(--soft); }
+.btn.mode-option:hover:not(.active) { color: var(--ink); }
+.btn.mode-option .action-label { display: flex; }
 .btn.mode-option.active { background: var(--brand); color: var(--brand-ink); }
 
 .shell { max-width: 1320px; margin: 0 auto; padding: 28px 32px 40px; }

@@ -52,6 +52,20 @@ theme_tramo <- function(pal) {
 DEFAULT_WINDOW_S <- 120
 
 # Always-visible bar: start a new processing run and pick the colour mode.
+# Stroke icons for the colour-mode switch; they inherit the button colour.
+mode_icon <- function(...) {
+  htmltools::HTML(paste0(
+    '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" ',
+    'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">',
+    ..., "</svg>"))
+}
+MODE_ICONS <- list(
+  dark = mode_icon('<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>'),
+  light = mode_icon('<circle cx="12" cy="12" r="4.5"/>',
+                    '<path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2',
+                    'M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>')
+)
+
 app_bar <- function() {
   tags$nav(class = "app-bar", `aria-label` = "Opciones",
     div(class = "app-bar-inner",
@@ -59,8 +73,10 @@ app_bar <- function() {
       div(class = "app-bar-actions",
         actionButton("reset", "Nuevo procesamiento", class = "btn-reset", disabled = NA),
         div(class = "mode-switch", role = "radiogroup", `aria-label` = "Modo de color",
-            actionButton("mode_dark", "Oscuro", class = "mode-option", role = "radio"),
-            actionButton("mode_light", "Claro", class = "mode-option", role = "radio")),
+            actionButton("mode_dark", MODE_ICONS$dark, class = "mode-option", role = "radio",
+                         `aria-label` = "Modo oscuro", title = "Modo oscuro"),
+            actionButton("mode_light", MODE_ICONS$light, class = "mode-option", role = "radio",
+                         `aria-label` = "Modo claro", title = "Modo claro")),
         # Holds input$dark_mode for the plots; the visible control is the switch above.
         div(class = "dark-mode-state", input_dark_mode(id = "dark_mode", mode = "dark"))
       )
